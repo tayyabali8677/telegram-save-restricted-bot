@@ -1,0 +1,28 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+    mem_limit: 400m
+
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    # if the bot crashes, wait 3 min before Docker restarts it so a crash loop
+    # can't hammer Telegram's login endpoint (that caused the earlier FLOOD_WAIT)
+    command: ["sh", "-c", "flask run -h 0.0.0.0 -p 5000 & python3 main.py; sleep 180; exit 1"]
+    environment:
+      MONGO_DB: mongodb://mongo:27017
+      PORT: "5000"
+    depends_on:
+      - mongo
+    mem_limit: 900m
+    volumes:
+      - bot_data:/app/data
+
+volumes:
+  mongo_data:
+  bot_data:

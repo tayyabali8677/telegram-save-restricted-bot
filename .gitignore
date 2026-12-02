@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Credentials — NEVER commit
+.env
+*.session
+*.session-journal
+cookies.txt
+yt_cookies.txt
+insta_cookies.txt
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
